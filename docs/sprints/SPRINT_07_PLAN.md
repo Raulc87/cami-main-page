@@ -2,10 +2,11 @@
 
 ## Metadata
 - Sprint: 07
-- Status: Proposed (approved on merge of the CMP-137 PR; the owner's go-ahead is Entry Gate 4)
-- Start: the day of the go-ahead
-- End: seven business days after the go-ahead (the standard cadence; Saturdays and Sundays
-  excluded)
+- Status: Active (plan approved on merge of PR #149, CMP-137; owner's go-ahead 2026-12-10, Entry
+  Gate 4: "merged 149, go ahead with Sprint 07")
+- Start: 2026-12-10 (Thursday), the day of the go-ahead
+- End: 2026-12-18 (Friday), the seventh business day counting the start day (the standard
+  cadence; Saturdays and Sundays excluded)
 - Final human reviewer: Raul Casanas
 - Plan from the kit's `SPRINT_PLAN_TEMPLATE.md` at the kit ref in
   [`PROJECT_CONTEXT.md`](../../PROJECT_CONTEXT.md); agent prompts in
@@ -18,9 +19,9 @@ Run [`SPRINT_READINESS_CHECKLIST.md`](../checklists/SPRINT_READINESS_CHECKLIST.m
 | # | Gate | Status |
 |---|---|---|
 | 1 | [`PROJECT_CONTEXT.md`](../../PROJECT_CONTEXT.md) paths resolve | Pass: docs link check on this PR's head |
-| 2 | Readiness checklist has no open blocking items | Pass, except item 8 (the go-ahead), which is gate 4 |
+| 2 | Readiness checklist has no open blocking items | Pass |
 | 3 | Integration contracts locked | Pass: [`EVENTS_API_CONTRACT.md`](../specs/EVENTS_API_CONTRACT.md) v1.13, unchanged by this sprint |
-| 4 | Final go-ahead from the human owner | Pending |
+| 4 | Final go-ahead from the human owner | Pass: "merged 149, go ahead with Sprint 07" (owner, 2026-12-10) |
 
 ### Readiness checklist result (2026-12-10)
 | Item | Result |
@@ -45,7 +46,7 @@ Run [`SPRINT_READINESS_CHECKLIST.md`](../checklists/SPRINT_READINESS_CHECKLIST.m
 | 7. Workstreams assigned, ≤ 3 agents **(blocking)** | Pass: one implementation agent (Agent 1) |
 | 7. Ownership map, no dependency cycle **(blocking)** | Pass |
 | 7.1 Prompts: no merge or approve; reviewer independence; attribution **(blocking)** | Pass ([`SPRINT_07_AGENT_PROMPTS.md`](SPRINT_07_AGENT_PROMPTS.md)) |
-| 8. Go-ahead **(blocking)** | Pending (gate 4) |
+| 8. Go-ahead **(blocking)** | Pass (gate 4) |
 
 ## Sprint Goal
 Cami's real photos replace the gallery's placeholder images (release v1.2.1), and the two small
@@ -59,6 +60,7 @@ dependency items are settled.
 ## Selected tickets
 | Ticket | Work | Agent | Waits for | Branch | Status |
 |---|---|---|---|---|---|
+| CMP-141 | Sprint 07 go-ahead records | Coordinator | — | `cmp-014-sdd-starter-kit-homologation-rqviz9` | done |
 | CMP-137 | This plan, the agent prompts, US-003 AC1 | Coordinator | — | `cmp-014-sdd-starter-kit-homologation-rqviz9` (coordinator's assigned branch) | done |
 | CMP-138 | Gallery: Cami's five photos replace the current ones, with new image labels (US-003) | Agent 1 | CMP-137 | `CMP-138-gallery-photos` | todo |
 | CMP-139 | Release v1.2.1 | Agent 1 + owner | CMP-138; CMP-133's cross-spawn fix (baseline release criterion); the security agent's delta review (scan: decided, Review Notes) | `CMP-139-release-v1-2-1` | todo |
@@ -204,3 +206,7 @@ The human reviewer is the final approver.
   approved for Sprint 07. I added it as the first job, a one-line library update. OK?" Owner:
   **"Yes, fix it first (Recommended)"** (the other option: accept the risk through an allowlist
   entry and fix later).
+- Go-ahead, 2026-12-10 (owner, verbatim): "merged 149, go ahead with Sprint 07". Sessions:
+  Implementation Agent 1 `session_01DVcaa1Ax46QpUrwFMGiLyH` (Sonnet, launched at the go-ahead);
+  review-only agent `session_01DVcaZzkKUPjp2Fx6diVEUV` (Opus); the pre-release security agent keeps
+  `session_01DVcaZw7gF9nG9af7Am5D6U`.
