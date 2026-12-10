@@ -38,8 +38,9 @@
   (baseline + traceability);
   [IMPLEMENTATION_PLAN_events_registration.md](docs/plans/IMPLEMENTATION_PLAN_events_registration.md)
   (events, US-017..US-025)
-- Latest sprint plan: [SPRINT_06_PLAN.md](docs/sprints/SPRINT_06_PLAN.md) (Closed 2026-11-04); no
-  active sprint until the next is planned; Sprint 05 closed 2026-11-01
+- Active sprint plan: [SPRINT_07_PLAN.md](docs/sprints/SPRINT_07_PLAN.md) (Proposed; approved on
+  merge of the CMP-137 PR, then the owner's go-ahead); Sprint 06 closed 2026-11-04
+  ([SPRINT_06_PLAN.md](docs/sprints/SPRINT_06_PLAN.md)); Sprint 05 closed 2026-11-01
   ([SPRINT_05_PLAN.md](docs/sprints/SPRINT_05_PLAN.md)); Sprints 01 to 04 are closed
   ([SPRINT_01_PLAN.md](docs/sprints/SPRINT_01_PLAN.md),
   [SPRINT_02_PLAN.md](docs/sprints/SPRINT_02_PLAN.md),
@@ -81,18 +82,15 @@ Former spec file names (before CMP-014) are mapped in
 they are not active paths.
 
 ## Current sprint
-- Sprint: 06 — the payment check after the answer (FFR-035) and the site on React 19 / Vite 8
-  (release v1.2.0). Sprint 05 closed 2026-11-01 with the registration notice to Cami live
-  (evidence in [docs/sprints/SPRINT_05_VERIFICATION.md](docs/sprints/SPRINT_05_VERIFICATION.md)).
-- Plan: [docs/sprints/SPRINT_06_PLAN.md](docs/sprints/SPRINT_06_PLAN.md); agent prompts:
-  [docs/sprints/SPRINT_06_AGENT_PROMPTS.md](docs/sprints/SPRINT_06_AGENT_PROMPTS.md)
-- Goal: paid sign-ups answer as fast as free ones; the site on React 19 and Vite 8
-- Start: 2026-11-03 (Tuesday); End: 2026-11-11 (Wednesday), seven business days
-- Deliverable: the check after the answer live on the production backend; release v1.2.0 live;
-  the clasp audit exception settled before 2026-11-20; evidence in `SPRINT_06_VERIFICATION.md`
-- Status: Closed 2026-11-04 (owner: "Close now (Recommended)"); evidence in
-  [docs/sprints/SPRINT_06_VERIFICATION.md](docs/sprints/SPRINT_06_VERIFICATION.md). The next
-  sprint is planned with the owner; carried items in the plan's Review Notes
+- Sprint: 07 — Cami's real photos in the gallery (release v1.2.1) and two small dependency items.
+  Sprint 06 closed 2026-11-04 (evidence in
+  [docs/sprints/SPRINT_06_VERIFICATION.md](docs/sprints/SPRINT_06_VERIFICATION.md)).
+- Plan: [docs/sprints/SPRINT_07_PLAN.md](docs/sprints/SPRINT_07_PLAN.md); agent prompts:
+  [docs/sprints/SPRINT_07_AGENT_PROMPTS.md](docs/sprints/SPRINT_07_AGENT_PROMPTS.md)
+- Goal: the gallery shows Cami's real photos; the deploy tool's moderate advisories settled
+- Start: the day of the go-ahead; End: seven business days later
+- Deliverable: release v1.2.1 live; CMP-133 settled; evidence in `SPRINT_07_VERIFICATION.md`
+- Status: Proposed (approved on merge of the CMP-137 PR; then the owner's go-ahead)
 
 ## Agent allocation
 - Sprint 06 (closed 2026-11-04; Agents 1 and 3 and the reviewer archived after the closing record):
@@ -105,7 +103,7 @@ they are not active paths.
   sessions (Agents 1–3, review-only agent) archived at closing, 2026-10-29
 - Coordinator: Claude Code session started by the owner after CMP-015 merged; authors docs PRs
   itself and delegates any code to an implementation agent
-  ([AGENTS.md → Coordinator session](AGENTS.md#coordinator-session)). Current: CMP-135
+  ([AGENTS.md → Coordinator session](AGENTS.md#coordinator-session)). Current: CMP-137
 - Conflict resolution: the owner together with the agent that owns the conflicting file
   ([AGENTS.md → Parallel agent rules](AGENTS.md#parallel-agent-rules))
 

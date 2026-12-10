@@ -121,7 +121,7 @@ So that I know what I can book
 - Priority: High
 - Story Points: — (retroactive)
 - Status: Done (verified in CMP-017; evidence approved by merging PR #17; recorded in
-  CMP-020)
+  CMP-020); AC1 changed in Sprint 07: Cami's real photos (CMP-138, verified in CMP-140)
 - Related Spec: [UX_UI_DIRECTION §7](../ux/UX_UI_DIRECTION.md#7-imagery)
 - Related Requirements: FR-004, BR-002, NFR-006
 - Tickets: CMP-002, CMP-010
@@ -136,8 +136,9 @@ So that I can picture her at my event
 
 1. Given the gallery section
    When it renders
-   Then it shows 5 real photos (On Stage, Workshop, 1-on-1 Session, Community, Behind the
-   Scenes), each with an accessible image label (`alt` text) in the active language, and no
+   Then it shows 5 real photos of Cami (since Sprint 07, CMP-138: at a networking event, in a TV
+   interview, speaking at an event, talking with an attendee, on a podcast; owner 2026-12-10),
+   each with an accessible image label (`alt` text) in the active language, and no
    gradient placeholder slot remains. The label is shown visibly only if a photo fails to
    load.
 2. Given the gallery photos in `public/images/`
@@ -705,7 +706,8 @@ So that I pay the discounted price
 - Story Points: 5
 - Status: Done (verified on staging in CMP-033; evidence approved by merging PR #48; recorded in
   CMP-051; the real-iPhone HEIC check is a release gate (release-checklist §3b)); AC1 changed in
-  Sprint 06: JPEG and PNG stored as received (FFR-014 v1.16, CMP-130)
+  Sprint 06: JPEG and PNG stored as received (FFR-014 v1.16, CMP-130), checked on staging and in
+  production v5 (CMP-123); evidence approved by merging PR #145
 - Related Spec: FEATURE_SPEC_events_registration (FFR-014..FFR-016, FFR-022, FFR-024, FFR-025,
   FFR-030), BR-E04, BR-E05, BR-E10, BR-E13; contract §6
 - Related Requirements: FR-011, NFR-003
