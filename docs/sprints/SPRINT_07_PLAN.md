@@ -199,5 +199,8 @@ The human reviewer is the final approver.
   `session_01DVcaZzgzHrLLTRjxSEcRgq`; the pre-release security agent
   `session_01DVcaZw7gF9nG9af7Am5D6U` stays. Sprint 07's review-only agent:
   `session_01DVcaZzkKUPjp2Fx6diVEUV` (Opus, launched 2026-12-10 to review this plan).
-- Found 2026-12-10: the dependency audit red since 2026-12-07 (cross-spawn, CMP-133). The owner
-  was told; the fix is first in this sprint.
+- Found 2026-12-10: the dependency audit red since 2026-12-07 (cross-spawn, CMP-133). Asked "The
+  deploy tool's new 'critical' warning (cross-spawn, Windows-only, due Dec 14) isn't in what you
+  approved for Sprint 07. I added it as the first job, a one-line library update. OK?" Owner:
+  **"Yes, fix it first (Recommended)"** (the other option: accept the risk through an allowlist
+  entry and fix later).
