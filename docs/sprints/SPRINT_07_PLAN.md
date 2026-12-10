@@ -62,7 +62,7 @@ dependency items are settled.
 | CMP-137 | This plan, the agent prompts, US-003 AC1 | Coordinator | — | `cmp-014-sdd-starter-kit-homologation-rqviz9` (coordinator's assigned branch) | done |
 | CMP-138 | Gallery: Cami's five photos replace the current ones, with new image labels (US-003) | Agent 1 | CMP-137 | `CMP-138-gallery-photos` | todo |
 | CMP-139 | Release v1.2.1 | Agent 1 + owner | CMP-138; the security agent's delta review (scan: decided, Review Notes) | `CMP-139-release-v1-2-1` | todo |
-| CMP-133 | Moderate advisories in the deploy tool's tree (glob, minimatch via clasp 3.4.x): an npm override, or the owner's written acceptance | Agent 1 | — | `CMP-133-clasp-moderates` | todo |
+| CMP-133 | Advisories in the deploy tool's tree: cross-spawn (1 critical, 2 high, since 2026-12-07; urgent) and the moderates (glob, minimatch via clasp 3.4.x) | Agent 1 | — | `CMP-133-clasp-moderates` | todo |
 | CMP-123 | Production backend deploy of CMP-121 and CMP-130: step 10 only, the first real paid notice confirmed by Cami (carried from Sprint 06) | Owner + coordinator | a real paid sign-up | — | in-progress |
 | CMP-140 | Sprint 07 verification | Agent 1 | every ticket above | `CMP-140-sprint-07-verification` | todo |
 
@@ -91,7 +91,11 @@ Dependabot PR #109 (GitHub Actions versions) keeps Dependabot's title and has no
   checked (release checklist §4.1 step 0); the security agent's delta review to the tagged
   commit; the owner's statement (no agent scan, owner 2026-12-10); tag and Release; dry run, real
   upload; the release checklist's live checks; PageSpeed three mobile runs.
-- **CMP-133:** `.github/clasp`'s moderate advisories cleared by an npm override (as CMP-122 did for
+- **CMP-133:** first, the cross-spawn advisories (GHSA-ghv9-86vm-4v8m critical, GHSA-m6qr-m48x-3xhh
+  and GHSA-w3gc-668g-rf8f high; Windows-only injection; the dependency audit red on `main` since
+  2026-12-07): a lockfile-only `npm audit fix` (cross-spawn 7.0.6 → 7.1.x, inside clasp's range),
+  proven by the staging deploy on merge; baseline §4 gives a critical advisory 7 days. Then
+  `.github/clasp`'s moderate advisories cleared by an npm override (as CMP-122 did for
   zod) if clasp still works with it, proven by the staging deploy on merge; otherwise the
   owner's written acceptance with a review date, within baseline §4's 90 days (from 2026-11-03).
   The SECURITY_BASELINE line is the security agent's (with the owner's OK).
@@ -100,7 +104,7 @@ Dependabot PR #109 (GitHub Actions versions) keeps Dependabot's title and has no
 
 ## Parallel Workstreams
 ### Agent 1 — Site and deploy tool (fresh session)
-- CMP-138 and CMP-133 at the go-ahead; CMP-139 after CMP-138; CMP-140 last.
+- CMP-133 first (the dependency audit is red on every PR), then CMP-138; CMP-139 after CMP-138; CMP-140 last.
 
 ### Pre-release security agent (its existing session)
 - Reviews the release commit before CMP-139's tag; the CMP-133 change if it merges first;
@@ -159,6 +163,8 @@ The human reviewer is the final approver.
   the site; its use is her call (owner, 2026-12-10).
 - New photos can shift the layout or slow the page: mitigated by the resize, fixed grid rows
   (UX_UI_DIRECTION), and Lighthouse before the release; v1.2.0's kept build is the way back.
+- The dependency audit is red on `main` and every PR since 2026-12-07 (cross-spawn in the deploy
+  tool's tree, CMP-133); until CMP-133 merges, a red audit on a PR is not that PR's.
 - The PTES test is due 2026-12-26 and no tester is confirmed yet (Review Notes); v1.2.1 is
   reviewed by the pre-release security agent first.
 

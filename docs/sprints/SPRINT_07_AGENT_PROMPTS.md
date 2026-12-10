@@ -120,12 +120,14 @@ Dependabot's own pull requests), docs/sprints/SPRINT_07_VERIFICATION.md and
 docs/sprints/evidence/sprint-07/**.
 
 Order of work (checks in SPRINT_07_PLAN → Ticket checks):
-1. CMP-138-gallery-photos — the five photos from branch handoff/cmp-138-gallery-photos
+1. (after CMP-133's first part, below) CMP-138-gallery-photos — the five photos from branch handoff/cmp-138-gallery-photos
    (handoff/cmp-138/, a README there names the slots), into the slots and with the image labels
    the plan gives; resized and with WebP widths like the current slots; metadata stripped; the
    TV capture's chat-bubble icon cropped off its right edge; faces framed at 1280/900/375 px in
    both languages; local Lighthouse in the PR. Never commit the handoff folder itself.
-2. CMP-133-clasp-moderates — an npm override in .github/clasp for the glob and minimatch
+2. CMP-133-clasp-moderates — FIRST, before CMP-138 (the dependency audit is red on every PR since
+   2026-12-07): cross-spawn's critical and high advisories by a lockfile-only `npm audit fix` in
+   .github/clasp (7.0.6 → 7.1.x); then an npm override in .github/clasp for the glob and minimatch
    advisories if clasp still works (the staging deploy on merge proves it, as for CMP-122);
    otherwise prepare the owner's written acceptance with a review date and ask the owner through
    the coordinator.
