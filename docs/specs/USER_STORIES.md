@@ -121,7 +121,7 @@ So that I know what I can book
 - Priority: High
 - Story Points: — (retroactive)
 - Status: Done (verified in CMP-017; evidence approved by merging PR #17; recorded in
-  CMP-020)
+  CMP-020); AC1 changed in Sprint 07: Cami's real photos (CMP-138, verified in CMP-140)
 - Related Spec: [UX_UI_DIRECTION §7](../ux/UX_UI_DIRECTION.md#7-imagery)
 - Related Requirements: FR-004, BR-002, NFR-006
 - Tickets: CMP-002, CMP-010

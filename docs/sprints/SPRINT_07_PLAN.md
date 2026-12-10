@@ -32,14 +32,14 @@ Run [`SPRINT_READINESS_CHECKLIST.md`](../checklists/SPRINT_READINESS_CHECKLIST.m
 | 4. Credentials rule | Pass: unchanged (TECH_STACK §11, ADR-009, ADR-010) |
 | 5. Personal data **(blocking)** | Pass: nothing new is collected; the photos are Cami's, chosen by her for the public site (owner, 2026-12-10) |
 | 5. Security baseline approved | Pass: approved (CMP-056); PTES due by 2026-12-26 (CMP-099), tester still to be confirmed by the owner (Review Notes) |
-| 5. Stories touching an OWASP risk have verifying ACs **(blocking)** | Pass: CMP-133 (dependency advisories) carries the audit check |
+| 5. Stories touching an OWASP risk have verifying ACs **(blocking)** | Pass: CMP-133 (the cross-spawn critical and high advisories, then the moderates) carries the audit check; v1.2.1 waits for it |
 | 5. Secret and dependency scanning | Pass: secret scanning on; dependency checks on every PR (CMP-071) |
 | 5. Pen test before a production release | Not yet due: the PTES deadline is 2026-12-26; this sprint releases v1.2.1 (CMP-139) before it |
 | 5. Pre-release security agent **(blocking: release sprint)** | Pass: its session stays open; its delta review of the site changes since `7f8518e` (v1.2.0) is planned before CMP-139's tag |
 | 5. Written approval per agent scan **(blocking: release sprint)** | Pass: decided before the sprint, owner 2026-12-10: "Same as before: tester (Recommended)": no agent scan, covered by the PTES test (Review Notes) |
 | 5.1 User interface | Pass: the visual identity is approved (UX_UI_DIRECTION); CMP-138 changes only the five photos and their image labels |
 | 6. Hosting runtime, local development, developer guide | Pass: ADR-002, ADR-008, [`CONTRIBUTING.md`](../../CONTRIBUTING.md) |
-| 6. Test, lint and CI checks; required on `main` | Pass: build, `apps-script-check`, docs link check, dependency audit |
+| 6. Test, lint and CI checks; required on `main` | Pass, with one known failure: the dependency audit is red on `main` and every PR since 2026-12-07 (cross-spawn in `.github/clasp`), fixed first by CMP-133; build, `apps-script-check` and the docs link check pass |
 | 6. Branching ADR and deployment/release runbooks **(deploying sprint)** | Pass: ADR-007, ADR-009, ADR-010, the events-backend runbook, the release checklist (with the environments' required-reviewer check since CMP-134) |
 | 6. Previews and tests use their own data | Pass: the gallery is checked on a local build; CMP-133 on the staging deploy |
 | 7. Workstreams assigned, ≤ 3 agents **(blocking)** | Pass: one implementation agent (Agent 1) |
@@ -61,7 +61,7 @@ dependency items are settled.
 |---|---|---|---|---|---|
 | CMP-137 | This plan, the agent prompts, US-003 AC1 | Coordinator | — | `cmp-014-sdd-starter-kit-homologation-rqviz9` (coordinator's assigned branch) | done |
 | CMP-138 | Gallery: Cami's five photos replace the current ones, with new image labels (US-003) | Agent 1 | CMP-137 | `CMP-138-gallery-photos` | todo |
-| CMP-139 | Release v1.2.1 | Agent 1 + owner | CMP-138; the security agent's delta review (scan: decided, Review Notes) | `CMP-139-release-v1-2-1` | todo |
+| CMP-139 | Release v1.2.1 | Agent 1 + owner | CMP-138; CMP-133's cross-spawn fix (baseline release criterion); the security agent's delta review (scan: decided, Review Notes) | `CMP-139-release-v1-2-1` | todo |
 | CMP-133 | Advisories in the deploy tool's tree: cross-spawn (1 critical, 2 high, since 2026-12-07; urgent) and the moderates (glob, minimatch via clasp 3.4.x) | Agent 1 | — | `CMP-133-clasp-moderates` | todo |
 | CMP-123 | Production backend deploy of CMP-121 and CMP-130: step 10 only, the first real paid notice confirmed by Cami (carried from Sprint 06) | Owner + coordinator | a real paid sign-up | — | in-progress |
 | CMP-140 | Sprint 07 verification | Agent 1 | every ticket above | `CMP-140-sprint-07-verification` | todo |
@@ -94,7 +94,7 @@ Dependabot PR #109 (GitHub Actions versions) keeps Dependabot's title and has no
 - **CMP-133:** first, the cross-spawn advisories (GHSA-ghv9-86vm-4v8m critical, GHSA-m6qr-m48x-3xhh
   and GHSA-w3gc-668g-rf8f high; Windows-only injection; the dependency audit red on `main` since
   2026-12-07): a lockfile-only `npm audit fix` (cross-spawn 7.0.6 → 7.1.x, inside clasp's range),
-  proven by the staging deploy on merge; baseline §4 gives a critical advisory 7 days. Then
+  proven by the staging deploy on merge; baseline §4 gives a critical advisory 7 days and a high one 30 (first reported 2026-12-07: the critical one is due by 2026-12-14; if it cannot be fixed by then, the owner's written acceptance through an allowlist entry within §4). Then
   `.github/clasp`'s moderate advisories cleared by an npm override (as CMP-122 did for
   zod) if clasp still works with it, proven by the staging deploy on merge; otherwise the
   owner's written acceptance with a review date, within baseline §4's 90 days (from 2026-11-03).
@@ -134,7 +134,8 @@ Each line names what the PR waits for.
 1. CMP-137 (this plan) — nothing.
 2. CMP-138 (gallery photos) — CMP-137. CMP-133 (deploy-tool advisories) — nothing. Dependabot
    #109 — the reviewer's verdict.
-3. CMP-139 (release v1.2.1) — CMP-138; the security agent's delta review.
+3. CMP-139 (release v1.2.1) — CMP-138; CMP-133's cross-spawn fix; the security agent's delta
+   review.
 4. CMP-140 (verification) — every PR above.
 
 Cycle check: every arrow points to a PR earlier in this list.
@@ -193,3 +194,10 @@ The human reviewer is the final approver.
   this sprint: the site-upload rollback rehearsal.
 - The PTES tester search: the mid-November check (2026-11-13) asked the owner whether a tester was
   found; no answer recorded yet. The deadline is 2026-12-26.
+- Sprint 06 sessions archived at its closing (2026-11-04): Agent 1
+  `session_01DVcaZvgjJz7JVS7Uhyjjce`, Agent 3 `session_01DVcaZyRTd2SMJPZ32HXU3j`, review-only agent
+  `session_01DVcaZzgzHrLLTRjxSEcRgq`; the pre-release security agent
+  `session_01DVcaZw7gF9nG9af7Am5D6U` stays. Sprint 07's review-only agent:
+  `session_01DVcaZzkKUPjp2Fx6diVEUV` (Opus, launched 2026-12-10 to review this plan).
+- Found 2026-12-10: the dependency audit red since 2026-12-07 (cross-spawn, CMP-133). The owner
+  was told; the fix is first in this sprint.
