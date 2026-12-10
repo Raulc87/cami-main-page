@@ -5,18 +5,20 @@ import { useLanguage } from '../context/LanguageContext'
 import Picture from './Picture'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Gallery — image placeholders
-// To replace a slot with a real photo:
-//   1. Put the image in /public/images/
-//   2. Add an `image: '/images/your-photo.jpg'` field to that slot below
+// Gallery — Cami's photos (CMP-138, US-003)
+// Slot order: 1 tall left, 2 top middle, 3 top right, 4 bottom middle, 5 bottom right.
+// To change a photo: put the JPEG and its WebP widths in /public/images/ under a new file name
+// (the host caches images for a year, CONTRIBUTING.md → Images) and edit its slot below.
+// `label` and `labelEs` are the image's alt text, shown only if the photo fails to load.
+// `position` is the CSS object-position, set where the default centre crop would cut off her face.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SLOTS = [
-  { label: 'On Stage',          labelEs: 'En el Escenario',   bg: `linear-gradient(155deg, ${C.navyLight} 0%, ${C.navy} 100%)`,      tall: true,  image: '/images/on-stage.jpg', widths: [320, 640, 960, 1200] },
-  { label: 'Workshop',          labelEs: 'Taller',            bg: `linear-gradient(145deg, ${C.roseLight} 0%, ${C.rose} 100%)`,      tall: false, image: '/images/workshop.jpg', widths: [320, 480, 960] },
-  { label: '1-on-1 Session',    labelEs: 'Sesión Individual', bg: `linear-gradient(145deg, ${C.cream} 0%, ${C.roseLight} 100%)`,     tall: false, image: '/images/one-on-one-session.jpg', widths: [320, 480, 666] },
-  { label: 'Community',         labelEs: 'Comunidad',         bg: `linear-gradient(145deg, ${C.navyLight} 0%, ${C.navyMid} 100%)`,   tall: false, image: '/images/community.jpg', widths: [320, 470, 940] },
-  { label: 'Behind the Scenes', labelEs: 'Detrás de Cámaras', bg: `linear-gradient(145deg, ${C.roseLight} 0%, ${C.navyLight} 100%)`, tall: false, image: '/images/behind-the-scenes.jpg', widths: [320, 480, 960] },
+  { label: 'Cami at a networking event',  labelEs: 'Cami en un evento de networking',    bg: `linear-gradient(155deg, ${C.navyLight} 0%, ${C.navy} 100%)`,      tall: true,  image: '/images/networking-event.jpg', widths: [320, 640, 960, 1200] },
+  { label: 'Cami in a TV interview',      labelEs: 'Cami en una entrevista de televisión', bg: `linear-gradient(145deg, ${C.roseLight} 0%, ${C.rose} 100%)`,    tall: false, image: '/images/tv-interview.jpg', widths: [320, 480, 960], position: '86% 50%' },
+  { label: 'Cami speaking at an event',   labelEs: 'Cami hablando en un evento',         bg: `linear-gradient(145deg, ${C.cream} 0%, ${C.roseLight} 100%)`,     tall: false, image: '/images/speaking-event.jpg', widths: [320, 480, 960] },
+  { label: 'Cami talking with an attendee', labelEs: 'Cami conversando con una asistente', bg: `linear-gradient(145deg, ${C.navyLight} 0%, ${C.navyMid} 100%)`, tall: false, image: '/images/attendee-conversation.jpg', widths: [320, 480, 960] },
+  { label: 'Cami on a podcast',           labelEs: 'Cami en un pódcast',                 bg: `linear-gradient(145deg, ${C.roseLight} 0%, ${C.navyLight} 100%)`, tall: false, image: '/images/podcast.jpg', widths: [320, 480, 800], position: '50% 8%' },
 ]
 
 export default function Gallery({ r }) {
@@ -75,7 +77,7 @@ export default function Gallery({ r }) {
                   alt={isEs ? slot.labelEs || slot.label : slot.label}
                   loading="lazy"
                   onError={() => setFailedImages((prev) => new Set(prev).add(slot.image))}
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: slot.position }}
                 />
               ) : (
                 <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
