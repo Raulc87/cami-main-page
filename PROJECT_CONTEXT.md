@@ -38,8 +38,8 @@
   (baseline + traceability);
   [IMPLEMENTATION_PLAN_events_registration.md](docs/plans/IMPLEMENTATION_PLAN_events_registration.md)
   (events, US-017..US-025)
-- Active sprint plan: [SPRINT_07_PLAN.md](docs/sprints/SPRINT_07_PLAN.md) (Proposed; approved on
-  merge of the CMP-137 PR, then the owner's go-ahead); Sprint 06 closed 2026-11-04
+- Active sprint plan: [SPRINT_07_PLAN.md](docs/sprints/SPRINT_07_PLAN.md) (Active since the
+  owner's go-ahead, 2026-12-10); Sprint 06 closed 2026-11-04
   ([SPRINT_06_PLAN.md](docs/sprints/SPRINT_06_PLAN.md)); Sprint 05 closed 2026-11-01
   ([SPRINT_05_PLAN.md](docs/sprints/SPRINT_05_PLAN.md)); Sprints 01 to 04 are closed
   ([SPRINT_01_PLAN.md](docs/sprints/SPRINT_01_PLAN.md),
@@ -88,11 +88,14 @@ they are not active paths.
 - Plan: [docs/sprints/SPRINT_07_PLAN.md](docs/sprints/SPRINT_07_PLAN.md); agent prompts:
   [docs/sprints/SPRINT_07_AGENT_PROMPTS.md](docs/sprints/SPRINT_07_AGENT_PROMPTS.md)
 - Goal: the gallery shows Cami's real photos; the deploy tool's moderate advisories settled
-- Start: the day of the go-ahead; End: seven business days later
+- Start: 2026-12-10 (Thursday); End: 2026-12-18 (Friday), seven business days
 - Deliverable: release v1.2.1 live; CMP-133 settled; evidence in `SPRINT_07_VERIFICATION.md`
-- Status: Proposed (approved on merge of the CMP-137 PR; then the owner's go-ahead)
+- Status: Active — owner's go-ahead 2026-12-10: "merged 149, go ahead with Sprint 07"
 
 ## Agent allocation
+- Sprint 07: Implementation Agent 1, site and deploy tool — CMP-133, CMP-138..CMP-140 (Sonnet
+  session launched 2026-12-10 at the go-ahead); review-only agent: a fresh Opus session (it
+  reviewed the plan); the pre-release security agent keeps its session (review before CMP-139).
 - Sprint 06 (closed 2026-11-04; Agents 1 and 3 and the reviewer archived after the closing record):
   Implementation Agent 1, events backend — CMP-121..CMP-123, CMP-126, CMP-130; Implementation
   Agent 3, site libraries and release — CMP-124, CMP-125 (Sonnet sessions launched 2026-11-03 at
@@ -103,7 +106,7 @@ they are not active paths.
   sessions (Agents 1–3, review-only agent) archived at closing, 2026-10-29
 - Coordinator: Claude Code session started by the owner after CMP-015 merged; authors docs PRs
   itself and delegates any code to an implementation agent
-  ([AGENTS.md → Coordinator session](AGENTS.md#coordinator-session)). Current: CMP-137
+  ([AGENTS.md → Coordinator session](AGENTS.md#coordinator-session)). Current: CMP-141
 - Conflict resolution: the owner together with the agent that owns the conflicting file
   ([AGENTS.md → Parallel agent rules](AGENTS.md#parallel-agent-rules))
 

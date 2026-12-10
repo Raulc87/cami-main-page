@@ -173,3 +173,4 @@ it can be migrated to Linear (it has a free tier) by importing these same rows.
 | CMP-138 | Gallery: Cami's five photos replace the current ones, with new image labels | US-003 | todo | `CMP-138-gallery-photos` | 2026-12-10 | Sprint 07, Agent 1. |
 | CMP-139 | Release v1.2.1 | US-003 | todo | `CMP-139-release-v1-2-1` | 2026-12-10 | Sprint 07, Agent 1 with the owner; after CMP-138 and the security agent's delta review. |
 | CMP-140 | Sprint 07 verification | — | todo | `CMP-140-sprint-07-verification` | 2026-12-10 | Sprint 07, Agent 1. |
+| CMP-141 | Sprint 07 go-ahead records: plan and PROJECT_CONTEXT Active, dates, sessions | — | done | `cmp-014-sdd-starter-kit-homologation-rqviz9` | 2026-12-10 | Coordinator; owner, 2026-12-10: "merged 149, go ahead with Sprint 07". Done on merge. |
